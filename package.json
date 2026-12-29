@@ -1,0 +1,42 @@
+{
+  "name": "ai-selfie-9x16-toolkit",
+  "version": "1.0.0",
+  "description": "Zero-dependency pixel readiness scorer (0-100) for 1-selfie AI portraits, 1080x1920 (9:16) TikTok/Reels/Shorts/Telegram Stories safe-zone crop geometry, and 1080x1080 circular avatar framing.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/toolkit.test.mjs"
+  },
+  "keywords": [
+    "ai-portrait",
+    "selfie-quality",
+    "9x16",
+    "vertical-video",
+    "tiktok-safe-zone",
+    "instagram-reels",
+    "youtube-shorts",
+    "telegram-mini-app",
+    "html5-canvas",
+    "photo-to-video",
+    "avatar-cropper"
+  ],
+  "homepage": "https://mydream.cool/tools",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/moniankai/ai-selfie-9x16-toolkit.git"
+  },
+  "author": "Mydream AI (https://mydream.cool)",
+  "license": "MIT"
+}
