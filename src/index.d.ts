@@ -2,6 +2,9 @@ export declare const TARGET_9_16_WIDTH = 1080;
 export declare const TARGET_9_16_HEIGHT = 1920;
 export declare const TARGET_9_16_ASPECT = 0.5625;
 export declare const TARGET_AVATAR_SIZE = 1080;
+export declare const TELEGRAM_STICKER_LONG_EDGE = 512;
+export declare const TELEGRAM_EMOJI_SIZE = 100;
+export declare const TELEGRAM_STICKER_MAX_BYTES = 524288;
 
 export interface SafeZoneSpec {
   readonly topPx: number;
@@ -59,4 +62,20 @@ export declare function computeSquareAvatarCrop(params: {
   size: number;
   clampedPanX: number;
   clampedPanY: number;
+};
+
+export type TelegramStickerMode = 'sticker-fit' | 'sticker-square' | 'custom-emoji';
+
+export declare function computeTelegramStickerLayout(params: {
+  srcWidth: number;
+  srcHeight: number;
+  mode?: TelegramStickerMode;
+  paddingPx?: number;
+}): {
+  canvasWidth: number;
+  canvasHeight: number;
+  drawX: number;
+  drawY: number;
+  drawWidth: number;
+  drawHeight: number;
 };

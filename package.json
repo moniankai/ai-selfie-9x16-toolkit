@@ -1,7 +1,7 @@
 {
   "name": "ai-selfie-9x16-toolkit",
-  "version": "1.0.0",
-  "description": "Zero-dependency pixel readiness scorer (0-100) for 1-selfie AI portraits, 1080x1920 (9:16) TikTok/Reels/Shorts/Telegram Stories safe-zone crop geometry, and 1080x1080 circular avatar framing.",
+  "version": "1.1.0",
+  "description": "Zero-dependency pixel readiness scorer (0-100) for 1-selfie AI portraits, 1080x1920 (9:16) TikTok/Reels/Shorts/Telegram Stories safe-zone crop geometry, 1080x1080 circular avatar framing, and Telegram @Stickers 512x512 PNG / 100x100 Custom Emoji layout math.",
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./src/index.d.ts",
@@ -30,7 +30,10 @@
     "telegram-mini-app",
     "html5-canvas",
     "photo-to-video",
-    "avatar-cropper"
+    "avatar-cropper",
+    "telegram-stickers",
+    "512x512",
+    "custom-emoji"
   ],
   "homepage": "https://mydream.cool/tools",
   "repository": {

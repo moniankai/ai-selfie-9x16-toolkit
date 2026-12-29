@@ -12,6 +12,9 @@ export const TARGET_9_16_WIDTH = 1080;
 export const TARGET_9_16_HEIGHT = 1920;
 export const TARGET_9_16_ASPECT = TARGET_9_16_WIDTH / TARGET_9_16_HEIGHT; // 0.5625
 export const TARGET_AVATAR_SIZE = 1080;
+export const TELEGRAM_STICKER_LONG_EDGE = 512;
+export const TELEGRAM_EMOJI_SIZE = 100;
+export const TELEGRAM_STICKER_MAX_BYTES = 512 * 1024; // 512 KB @Stickers upload limit
 
 /**
  * Empirically measured HUD obstruction margins (in pixels on a 1080x1920 canvas)
@@ -266,5 +269,79 @@ export function computeSquareAvatarCrop({ srcWidth, srcHeight, zoom = 1, panX = 
     size,
     clampedPanX: slackX > 0.001 ? cx : 0,
     clampedPanY: slackY > 0.001 ? cy : 0,
+  };
+}
+
+/**
+ * Compute exact Telegram @Stickers 512px longest-side ('sticker-fit'), 512x512 ('sticker-square'),
+ * or 100x100 Custom Emoji ('custom-emoji') canvas & inner draw box dimensions.
+ */
+export function computeTelegramStickerLayout({
+  srcWidth,
+  srcHeight,
+  mode = 'sticker-fit',
+  paddingPx = 16,
+}) {
+  const srcW = Math.max(1, Math.round(srcWidth));
+  const srcH = Math.max(1, Math.round(srcHeight));
+
+  if (mode === 'custom-emoji') {
+    const canvasW = TELEGRAM_EMOJI_SIZE;
+    const canvasH = TELEGRAM_EMOJI_SIZE;
+    const pad = clamp(Math.round(paddingPx), 0, 24);
+    const avail = Math.max(16, TELEGRAM_EMOJI_SIZE - pad * 2);
+    const scale = Math.min(avail / srcW, avail / srcH);
+    const drawWidth = Math.max(1, Math.round(srcW * scale));
+    const drawHeight = Math.max(1, Math.round(srcH * scale));
+    return {
+      canvasWidth: canvasW,
+      canvasHeight: canvasH,
+      drawX: Math.round((canvasW - drawWidth) / 2),
+      drawY: Math.round((canvasH - drawHeight) / 2),
+      drawWidth,
+      drawHeight,
+    };
+  }
+
+  const pad = clamp(Math.round(paddingPx), 0, 96);
+  if (mode === 'sticker-square') {
+    const canvasW = TELEGRAM_STICKER_LONG_EDGE;
+    const canvasH = TELEGRAM_STICKER_LONG_EDGE;
+    const avail = Math.max(64, TELEGRAM_STICKER_LONG_EDGE - pad * 2);
+    const scale = Math.min(avail / srcW, avail / srcH);
+    const drawWidth = Math.max(1, Math.round(srcW * scale));
+    const drawHeight = Math.max(1, Math.round(srcH * scale));
+    return {
+      canvasWidth: canvasW,
+      canvasHeight: canvasH,
+      drawX: Math.round((canvasW - drawWidth) / 2),
+      drawY: Math.round((canvasH - drawHeight) / 2),
+      drawWidth,
+      drawHeight,
+    };
+  }
+
+  // Default 'sticker-fit': longest canvas side === 512, other side <= 512 preserving aspect ratio
+  const isWide = srcW >= srcH;
+  const canvasWidth = isWide
+    ? TELEGRAM_STICKER_LONG_EDGE
+    : clamp(Math.round((srcW / srcH) * TELEGRAM_STICKER_LONG_EDGE), 1, TELEGRAM_STICKER_LONG_EDGE);
+  const canvasHeight = isWide
+    ? clamp(Math.round((srcH / srcW) * TELEGRAM_STICKER_LONG_EDGE), 1, TELEGRAM_STICKER_LONG_EDGE)
+    : TELEGRAM_STICKER_LONG_EDGE;
+  const maxPad = Math.floor(Math.min(canvasWidth, canvasHeight) * 0.25);
+  const effPad = clamp(pad, 0, maxPad);
+  const availW = Math.max(16, canvasWidth - effPad * 2);
+  const availH = Math.max(16, canvasHeight - effPad * 2);
+  const scale = Math.min(availW / srcW, availH / srcH);
+  const drawWidth = Math.max(1, Math.round(srcW * scale));
+  const drawHeight = Math.max(1, Math.round(srcH * scale));
+  return {
+    canvasWidth,
+    canvasHeight,
+    drawX: Math.round((canvasWidth - drawWidth) / 2),
+    drawY: Math.round((canvasHeight - drawHeight) / 2),
+    drawWidth,
+    drawHeight,
   };
 }

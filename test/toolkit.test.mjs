@@ -4,9 +4,12 @@ import {
   analyzeSelfiePixels,
   compute9x16CropRect,
   computeSquareAvatarCrop,
+  computeTelegramStickerLayout,
   SAFE_ZONES_1080X1920,
   TARGET_9_16_HEIGHT,
   TARGET_9_16_WIDTH,
+  TELEGRAM_EMOJI_SIZE,
+  TELEGRAM_STICKER_LONG_EDGE,
 } from '../src/index.mjs';
 
 test('SAFE_ZONES_1080X1920 clearRects sum cleanly to 1080x1920', () => {
@@ -61,4 +64,20 @@ test('compute9x16CropRect and computeSquareAvatarCrop maintain exact aspect rati
   const sq = computeSquareAvatarCrop({ srcWidth: 1080, srcHeight: 1920, zoom: 1, panX: 0, panY: -1 });
   assert.equal(sq.size, 1080);
   assert.equal(sq.sy, 0);
+});
+
+test('computeTelegramStickerLayout enforces exact @Stickers 512px long-side and 100x100 Custom Emoji rules', () => {
+  const portraitFit = computeTelegramStickerLayout({ srcWidth: 1080, srcHeight: 1920, mode: 'sticker-fit', paddingPx: 16 });
+  assert.equal(portraitFit.canvasHeight, TELEGRAM_STICKER_LONG_EDGE);
+  assert.equal(portraitFit.canvasWidth, 288);
+  assert.equal(Math.max(portraitFit.canvasWidth, portraitFit.canvasHeight), 512);
+
+  const square = computeTelegramStickerLayout({ srcWidth: 800, srcHeight: 1200, mode: 'sticker-square', paddingPx: 20 });
+  assert.equal(square.canvasWidth, 512);
+  assert.equal(square.canvasHeight, 512);
+
+  const emoji = computeTelegramStickerLayout({ srcWidth: 1024, srcHeight: 1024, mode: 'custom-emoji', paddingPx: 6 });
+  assert.equal(emoji.canvasWidth, TELEGRAM_EMOJI_SIZE);
+  assert.equal(emoji.canvasHeight, TELEGRAM_EMOJI_SIZE);
+  assert.equal(emoji.drawWidth, 88);
 });
