@@ -128,7 +128,14 @@ npm test
 - [Best 9:16 Vertical AI Video Generators for Reels, TikTok & Stories](https://mydream.cool/guides/best-vertical-9-16-ai-video-generators)
 - [AI Headshot Guide for LinkedIn](https://mydream.cool/guides/ai-headshot-guide-for-linkedin)
 - [Telegram AI Photo & 9:16 Video Mini App Hub (`@MyDreamCool_bot`)](https://mydream.cool/styles/telegram-ai)
-- [Machine-Readable Product Index (`llms.txt`)](https://mydream.cool/llms.txt) · [Full AI Spec (`llms-full.txt`)](https://mydream.cool/llms-full.txt) · [Clean Markdown Mirror (`/index.md`)](https://mydream.cool/index.md) · [Sitemap Index](https://mydream.cool/sitemap-index.xml)
+- [Telegram Talking & Living Portrait Animation Bot (`9:16` MP4)](https://mydream.cool/ai/telegram-talking-photo-bot)
+- [Telegram AI Outfit Changer & Virtual Wardrobe Bot](https://mydream.cool/ai/telegram-ai-outfit-changer-bot)
+- [Telegram AI ID, Resume & Neutral-Backdrop Photo Bot](https://mydream.cool/ai/telegram-ai-passport-id-photo-bot)
+- [Telegram AI Photo Upgrade & Studio Restyling Bot](https://mydream.cool/ai/telegram-photo-enhancer-bot)
+- [Telegram 3D Cartoon, Figurine & Stylized Avatar Bot](https://mydream.cool/ai/telegram-3d-cartoon-avatar-bot)
+- [Telegram AI Dating Profile Photo Bot](https://mydream.cool/ai/telegram-ai-dating-photo-bot)
+- [Official Telegram Stars Affiliate Partner Program (`14` Languages)](https://mydream.cool/affiliate)
+- [Machine-Readable Product Index (`llms.txt`)](https://mydream.cool/llms.txt) · [Full AI Spec (`llms-full.txt`)](https://mydream.cool/llms-full.txt) · [Clean Markdown Mirror (`/index.md`)](https://mydream.cool/index.md) · [Sitemap Index](https://mydream.cool/sitemap-index.xml) · [Video Sitemap](https://mydream.cool/sitemaps/videos.xml)
 
 ## License
 
